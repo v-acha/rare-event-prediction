@@ -1,0 +1,4 @@
+# When the event we're trying to predict is rare, how do we build a model that actually detects it, and how do we know whether its predictions are trustworthy?”
+
+## Data Source
+- Taiwan Bankruptcy dataset: https://archive.ics.uci.edu/dataset/572/taiwanese%2Bbankruptcy%2Bprediction
