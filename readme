@@ -2,3 +2,20 @@
 
 ## Data Source
 - Taiwan Bankruptcy dataset: https://archive.ics.uci.edu/dataset/572/taiwanese%2Bbankruptcy%2Bprediction
+## Introduction
+Predicting rare events, such as corporate bankruptcy (~3% to 4% prevalence), exposes a fundamental blind spot in standard machine learning: algorithms trained to optimize overall accuracy learn to ignore the minority class. This study evaluates **21 model configurations** across five algorithm families, demonstrating how resampling strategies and post-hoc probability threshold calibration uncover rare-event signals and establish trustworthy decision boundaries.
+
+## Motivation & Purpose
+When positive cases represent less than 4% of a dataset, a naive classifier can achieve 97%+ accuracy simply by predicting the majority class every time, failing completely at its real-world objective of catching rare failures. While traditional financial models (such as Altman's Z-score) and modern gradient-boosted trees excel at capturing non-linear patterns in tabular data, severe class skew distorts decision boundaries and shifts predicted probabilities.
+
+The purpose of this project is to move beyond misleading accuracy scores and systematically answer two core questions in imbalanced learning:
+
+1. **Detection:** Which combination of model architecture and imbalance intervention (oversampling, synthetic generation, class weighting, or balanced bootstrap undersampling) best separates rare events from dense majority-class territory?
+2. **Trustworthiness & Calibration:** Because balanced sampling artificially alters class priors during training, how do we calibrate decision thresholds, and inspect post-hoc error anatomy, to balance minority recall against false-positive costs?
+
+## Experimental Approach
+Using a high-dimensional corporate bankruptcy dataset (95 initial features reduced to 74 after removing highly correlated multicollinearity > 0.90), we follow a disciplined, leakage-free experimental pipeline across **train, validation, and held-out test splits**:
+
+* **Systematic Imbalance Benchmarking (21 Configurations):** We evaluate five model families (**Logistic Regression**, **Random Forest**, **XGBoost**, **LightGBM**, and **Balanced Random Forest**) across baseline imbalanced data, random oversampling, synthetic minority generation (**SMOTE** and **ADASYN**), cost-sensitive class weighting, and per-tree balanced bootstrap undersampling.
+* **Precision-Recall & Threshold Calibration:** Rather than relying on raw accuracy or default `0.50` probability cutoffs, we benchmark models on **Recall**, **Precision**, **F1-Score**, **ROC-AUC**, and **PR-AUC** on the validation set, tuning the decision threshold (`0.75`) to eliminate false alarms before evaluating once on the unseen test set.
+* **Post-Hoc Error Anatomy:** We analyze probability distributions and standardized feature deviations across False Positives, False Negatives, and "universal misses" to diagnose where static tabular features hit an irreducible overlap boundary.
