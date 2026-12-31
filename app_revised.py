@@ -130,7 +130,8 @@ with t1:
         f=go.Figure()
         for name,color,counts in [('Non-bankrupt',GRAY,[int((y==0).sum()),int((yy==0).sum())]),('Original bankrupt',RED,[int(y.sum()),int(y.sum())]),('Added bankrupt rows',TEAL,[0,len(yy)-len(y)])]:
             f.add_bar(y=['Before','After'],x=counts,name=name,orientation='h',marker_color=color,text=[str(v) if v else '' for v in counts],textposition='auto')
-        f.update_layout(title='Same original companies, different training composition',barmode='stack',xaxis_title='Training observations'); chart(f,'composition',235)
+        f.update_layout(title='Same original companies, different training composition',barmode='stack',xaxis_title='Training observations',legend=dict(traceorder='normal'))
+        f.update_yaxes(categoryorder='array',categoryarray=['After','Before']); chart(f,'composition',235)
         st.caption('Added rows are copies or synthetic training examples, not newly observed companies.')
     st.subheader('Follow two real training rows')
     st.write('Select a bankrupt company (row A) and one of its nearest bankrupt neighbors (row B). See how their standardized financial features would be treated by each technique.')
