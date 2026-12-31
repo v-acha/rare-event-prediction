@@ -22,3 +22,18 @@ app.py
 # Local logs and OS files
 *.log
 .DS_Store
+
+# Runtime data required by app.py
+!data/
+data/*
+!data/train_splits/
+data/train_splits/*
+!data/train_splits/preprocessed_splits.npz
+!models/
+models/*
+!models/all_val_predictions_combined.csv
+!models/*_test_predictions.csv
+!predictions/
+predictions/*
+!predictions/all_test_predictions_combined.csv
+!predictions/*_test_predictions.csv
