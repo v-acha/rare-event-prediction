@@ -1,6 +1,6 @@
 streamlit>=1.69,<2
 pandas==2.2.2
-numpy== >2.1
+numpy >=2.1
 pyarrow==26.0.0
 plotly>=5
 scikit-learn>=1.3
